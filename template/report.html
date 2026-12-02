@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Report Book</h2>
+    <p>Book: {{ book.book_title }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Reason for Reporting</label>
+        <textarea name="reason" required
+                  placeholder="Explain why you are reporting this book..."></textarea>
+
+        <button type="submit">Submit Report</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Rate {{ book.book_title }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Rating (1 to 5)</label>
+        <select name="rating" required>
+            <option value="">Select Rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Fair</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Very Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+
+        <label>Your Review</label>
+        <textarea name="review" maxlength="40" required></textarea>
+
+        <button type="submit">Submit Rating</button>
+    </form>
+</div>
+
+{% endblock %}

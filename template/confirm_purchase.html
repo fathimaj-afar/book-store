@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="purchase-container">
+
+    <h2>Confirm Your Purchase</h2>
+
+    {% if book.book_image %}
+        <img src="{{ book.book_image.url }}" alt="{{ book.book_title }}">
+    {% endif %}
+
+    <h3>{{ book.book_title }}</h3>
+
+    <p>Price per book: ₹{{ book.book_price }}</p>
+
+    <p>Quantity: {{ quantity }}</p>
+
+    <div class="purchase-price">
+        Total Price: ₹{{ total_price }}
+    </div>
+
+    <div class="purchase-actions">
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn">
+                Confirm Purchase
+            </button>
+        </form>
+
+        <a href="{% url 'book_detail' book.book_id %}" class="btn-secondary">
+            Cancel
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

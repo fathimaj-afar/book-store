@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Add a New Book</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Book Title</label>
+        <input type="text" name="book_title" required>
+
+        <label>Description</label>
+        <textarea name="book_description" required></textarea>
+
+        <label>Price</label>
+        <input type="number" name="book_price" required>
+
+        <label>Book PDF</label>
+        <input type="file" name="book_pdf">
+
+        <label>Book Image</label>
+        <input type="file" name="book_image">
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            {% for c in category %}
+                <option value="{{ c.category_id }}">
+                    {{ c.category_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Add Book</button>
+    </form>
+</div>
+
+{% endblock %}

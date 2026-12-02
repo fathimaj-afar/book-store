@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BookNest - Online Book Store</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'home' %}" class="logo">BookNest</a>
+
+    <div class="nav-links">
+
+        {% if request.session.user %}
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'userprofile' %}">User Profile</a>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+
+        {% else %}
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+
+        {% endif %}
+
+    </div>
+</nav>
+
+<main class="container">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <p>© 2026 BookNest | Online Book Store</p>
+</footer>
+
+</body>
+</html>

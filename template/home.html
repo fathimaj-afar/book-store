@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="home-container">
+
+    <h1>Welcome to BookNest</h1>
+    <p>Discover your next favourite book.</p>
+
+    <!-- Search and Filters -->
+    <form method="GET" class="filter-form">
+
+        <input type="text"
+               name="search"
+               placeholder="Search book title..."
+               value="{{ request.GET.search }}">
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for cat in categories %}
+                <option value="{{ cat.category_id }}"
+                    {% if request.GET.category == cat.category_id|stringformat:"s" %}
+                        selected
+                    {% endif %}>
+                    {{ cat.category_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <input type="number"
+               name="book_price"
+               placeholder="Enter exact price"
+               value="{{ price_search }}">
+
+        <select name="rating">
+            <option value="">All Ratings</option>
+            <option value="5" {% if rating_search == "5" %}selected{% endif %}>5 Stars</option>
+            <option value="4" {% if rating_search == "4" %}selected{% endif %}>4 Stars</option>
+            <option value="3" {% if rating_search == "3" %}selected{% endif %}>3 Stars</option>
+            <option value="2" {% if rating_search == "2" %}selected{% endif %}>2 Stars</option>
+            <option value="1" {% if rating_search == "1" %}selected{% endif %}>1 Star</option>
+        </select>
+
+        <button type="submit">Apply Filters</button>
+
+        <a href="{% url 'home' %}">Clear Filters</a>
+
+    </form>
+
+
+    <!-- Book List -->
+    <h2>Available Books</h2>
+
+    <div class="book-grid">
+
+        {% for book in data %}
+
+            <div class="book-card">
+
+                {% if book.book_image %}
+                    <img src="{{ book.book_image.url }}" alt="{{ book.book_title }}">
+                {% endif %}
+
+                <div class="book-info">
+
+                    <h3>{{ book.book_title }}</h3>
+
+                    <p>{{ book.book_description|truncatewords:15 }}</p>
+
+                    <p>Price: ₹{{ book.book_price }}</p>
+
+                    <p>Category: {{ book.category_details.category_name }}</p>
+
+                    <a href="{% url 'book_detail' book.book_id %}">
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="no-books">No books found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

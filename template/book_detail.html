@@ -1,0 +1,366 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="book-detail-page">
+
+    <!-- MAIN BOOK DETAILS -->
+
+    <div class="book-detail-card">
+
+        <!-- BOOK COVER -->
+
+        <div class="book-detail-image">
+
+            {% if data.book_image %}
+                <img src="{{ data.book_image.url }}"
+                     alt="{{ data.book_title }}">
+            {% else %}
+                <div class="no-book-image">
+                    No book image available
+                </div>
+            {% endif %}
+
+        </div>
+
+
+        <!-- BOOK INFORMATION -->
+
+        <div class="book-detail-info">
+
+            <span class="detail-label">BOOK DETAILS</span>
+
+            <h1>{{ data.book_title }}</h1>
+
+            <p class="detail-author">
+                By <strong>{{ data.author.user_name }}</strong>
+            </p>
+
+            <div class="detail-category">
+                {{ data.category_details.category_name }}
+            </div>
+
+            <div class="detail-price">
+                ₹{{ data.book_price }}
+            </div>
+
+            <div class="detail-description">
+
+                <h3>About This Book</h3>
+
+                <p>{{ data.book_description }}</p>
+
+            </div>
+
+
+            <!-- PDF OPTIONS -->
+
+            {% if is_author or has_purchased %}
+
+                {% if data.book_pdf %}
+
+                    <div class="detail-pdf-section">
+
+                        <h3>Your Book Access</h3>
+
+                        <div class="detail-pdf-buttons">
+
+                            <a href="{% url 'read_book' data.book_id %}"
+                               class="detail-view-pdf">
+                                View PDF
+                            </a>
+
+                            <a href="{% url 'download_book' data.book_id %}"
+                               class="detail-download-pdf">
+                                Download PDF
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <p class="detail-purchase-message">
+                        PDF is not available.
+                    </p>
+
+                {% endif %}
+
+            {% else %}
+
+                <p class="detail-purchase-message">
+                    Purchase this book to view and download the PDF.
+                </p>
+
+            {% endif %}
+
+
+            <!-- CUSTOMER PURCHASE OPTIONS -->
+
+            {% if not is_author %}
+
+                {% if request.session.user %}
+
+                    <form method="POST"
+                          action="{% url 'add_to_cart' data.book_id %}"
+                          class="detail-cart-form">
+
+                        {% csrf_token %}
+
+                        <label for="book-quantity">Quantity</label>
+
+                        <div class="detail-quantity-control">
+
+                            <button type="button"
+                                    onclick="changeBookQuantity(-1)">
+                                −
+                            </button>
+
+                            <input type="number"
+                                   id="book-quantity"
+                                   name="quantity"
+                                   value="1"
+                                   min="1"
+                                   max="20"
+                                   required>
+
+                            <button type="button"
+                                    onclick="changeBookQuantity(1)">
+                                +
+                            </button>
+
+                        </div>
+
+                        <button type="submit" class="detail-cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </form>
+
+                    <a href="{% url 'purchase' data.book_id %}"
+                       class="detail-buy-btn">
+                        Buy Now
+                    </a>
+
+                {% else %}
+
+                    <p class="detail-login-message">
+                        Please login to purchase this book.
+                    </p>
+
+                    <a href="{% url 'login' %}"
+                       class="detail-login-btn">
+                        Login to Continue
+                    </a>
+
+                {% endif %}
+
+            {% endif %}
+
+
+            <!-- AUTHOR OPTIONS -->
+
+            {% if is_author %}
+
+                <div class="detail-author-buttons">
+
+                    <a href="{% url 'update_book' data.book_id %}"
+                       class="detail-update-btn">
+                        Update Book
+                    </a>
+
+                    <a href="{% url 'delete_book' data.book_id %}"
+                       class="detail-delete-btn">
+                        Delete Book
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- RATING AND REPORT OPTIONS -->
+
+            {% if request.session.user and not is_author %}
+
+                <div class="detail-other-buttons">
+
+                    <a href="{% url 'add_rating' data.book_id %}">
+                        Add Rating & Review
+                    </a>
+
+                    <a href="{% url 'report' data.book_id %}">
+                        Report Book
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- PRODUCT INFORMATION -->
+
+    <div class="book-detail-lower">
+
+        <div class="detail-tabs">
+
+            <a href="#about-book" class="detail-tab active">
+                About the Book
+            </a>
+
+            <a href="#product-details" class="detail-tab">
+                Product Details
+            </a>
+
+            <a href="#customer-reviews" class="detail-tab">
+                Reviews
+            </a>
+
+        </div>
+
+
+        <!-- ABOUT THE BOOK -->
+
+        <section id="about-book" class="detail-lower-section">
+
+            <h2>About the Book</h2>
+
+            <p>{{ data.book_description }}</p>
+
+        </section>
+
+
+        <!-- PRODUCT DETAILS -->
+
+        <section id="product-details" class="detail-lower-section">
+
+            <h2>Product Details</h2>
+
+            <div class="product-detail-list">
+
+                <div>
+                    <span>Book Title</span>
+                    <strong>{{ data.book_title }}</strong>
+                </div>
+
+                <div>
+                    <span>Author</span>
+                    <strong>{{ data.author.user_name }}</strong>
+                </div>
+
+                <div>
+                    <span>Category</span>
+                    <strong>{{ data.category_details.category_name }}</strong>
+                </div>
+
+                <div>
+                    <span>Price</span>
+                    <strong>₹{{ data.book_price }}</strong>
+                </div>
+
+                <div>
+                    <span>Availability</span>
+                    <strong>{{ data.status|title }}</strong>
+                </div>
+
+                <div>
+                    <span>PDF</span>
+
+                    {% if data.book_pdf %}
+                        <strong>Available</strong>
+                    {% else %}
+                        <strong>Not Available</strong>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER REVIEWS -->
+
+        <section id="customer-reviews"
+                 class="detail-lower-section">
+
+            <h2>Customer Ratings & Reviews</h2>
+
+            {% for item in ratings %}
+
+                <div class="detail-review-card">
+
+                    <div class="detail-review-header">
+
+                        <strong>
+                            {{ item.user_details.user_name }}
+                        </strong>
+
+                        <span>
+                            ⭐ {{ item.rating }}/5
+                        </span>
+
+                    </div>
+
+                    <p>{{ item.review }}</p>
+
+                </div>
+
+            {% empty %}
+
+                <p class="detail-no-reviews">
+                    No ratings and reviews yet.
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <div class="detail-back-area">
+
+        <a href="{% url 'home' %}" class="detail-back-btn">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- QUANTITY CONTROL -->
+
+<script>
+
+    function changeBookQuantity(amount) {
+
+        let quantityInput = document.getElementById('book-quantity');
+
+        let currentQuantity = parseInt(quantityInput.value) || 1;
+
+        let newQuantity = currentQuantity + amount;
+
+        if (newQuantity >= 1 && newQuantity <= 20) {
+            quantityInput.value = newQuantity;
+        }
+
+    }
+
+</script>
+
+{% endblock %}
+
+
+
+

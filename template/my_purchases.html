@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="purchases-container">
+
+    <h1>My Purchases</h1>
+
+    {% if data %}
+
+        <div class="purchases-list">
+
+            {% for item in data %}
+
+                <div class="purchase-card">
+
+                    <!-- Book Image -->
+                    <div class="purchase-image">
+
+                        {% if item.book_details.book_image %}
+                            <img src="{{ item.book_details.book_image.url }}"
+                                 alt="{{ item.book_details.book_title }}">
+                        {% else %}
+                            <p>No Image Available</p>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Book Information -->
+                    <div class="purchase-info">
+
+                        <h3>{{ item.book_details.book_title }}</h3>
+
+                        <p>
+                            <strong>Price:</strong>
+                            ₹{{ item.total_price }}
+                        </p>
+
+                        <p>
+                            <strong>Quantity:</strong>
+                            {{ item.quantity }}
+                        </p>
+
+                        <p>
+                            <strong>Purchase Date:</strong>
+                            {{ item.purchase_date }}
+                        </p>
+
+                        <!-- PDF Buttons -->
+                        {% if item.book_details.book_pdf %}
+
+                            <div class="pdf-buttons">
+
+                                <a href="{% url 'read_book' item.book_details.book_id %}"
+                                   class="read-btn">
+                                    View PDF
+                                </a>
+
+                                <a href="{% url 'download_book' item.book_details.book_id %}"
+                                   class="download-btn">
+                                    Download PDF
+                                </a>
+
+                            </div>
+
+                        {% else %}
+
+                            <p class="no-pdf">PDF is not available.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="no-purchases">
+            <h3>No purchases yet!</h3>
+            <p>Start exploring books in BookNest.</p>
+            <a href="{% url 'home' %}" class="read-btn">Browse Books</a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="success-container">
+
+    <div class="success-card">
+
+        <h1>Purchase Successful!</h1>
+
+        <p>Your book has been purchased successfully.</p>
+
+        <p>Thank you for purchasing from BookNest.</p>
+
+        {% if data.book_pdf %}
+
+            <div class="pdf-buttons">
+
+                <a href="{% url 'read_book' data.book_id %}"
+                   class="read-btn">
+                    View PDF
+                </a>
+
+                <a href="{% url 'download_book' data.book_id %}"
+                   class="download-btn">
+                    Download PDF
+                </a>
+
+            </div>
+
+        {% endif %}
+
+        <a href="{% url 'my_purchases' %}" class="purchase-history-btn">
+            My Purchases
+        </a>
+
+        <a href="{% url 'home' %}" class="back-btn">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

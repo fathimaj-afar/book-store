@@ -1,0 +1,1152 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest | User Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile_dashboard.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #101827;
+            color: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Main Layout */
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #151f31;
+            border-right: 1px solid #29364b;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #c5b5e5;
+            padding: 5px 12px 35px;
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        .menu-title {
+            color: #718096;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            color: #aebbd0;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #303a52;
+            color: #d3c4f1;
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid #c5b5e5;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #29364b;
+            padding-top: 18px;
+        }
+
+        /* Main Content */
+
+        .main-content {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 30px 35px;
+        }
+
+        /* Header */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #c5b5e5;
+            color: #172033;
+            border-radius: 7px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e0d4f3;
+        }
+
+        .btn-secondary {
+            background: #344157;
+            color: #f8fafc;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        /* Profile Card */
+
+        .profile-card {
+            background: #1b273b;
+            border: 1px solid #303d53;
+            border-radius: 13px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo,
+        .profile-placeholder {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            border: 3px solid #c5b5e5;
+        }
+
+        .profile-photo {
+            object-fit: cover;
+        }
+
+        .profile-placeholder {
+            background: #303a52;
+            color: #d3c4f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .profile-info p {
+            color: #cbd5e1;
+            margin: 7px 0;
+            font-size: 13px;
+        }
+
+        .profile-info .bio {
+            color: #94a3b8;
+            margin-top: 12px;
+        }
+
+        /* Statistics */
+
+        .stats-heading {
+            font-size: 18px;
+            margin-bottom: 17px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #1b273b;
+            border: 1px solid #303d53;
+            border-radius: 12px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: #a99bc9;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            background: #303a52;
+            border-radius: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
+        }
+
+        .stat-card p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            color: #d0c2ed;
+        }
+
+        /* Sections */
+
+        .dashboard-section {
+            background: #1b273b;
+            border: 1px solid #303d53;
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 25px;
+            scroll-margin-top: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+        }
+
+        .section-heading p {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .empty-message {
+            color: #94a3b8;
+            padding: 18px 0;
+            font-size: 14px;
+        }
+
+        .empty-message a {
+            color: #c5b5e5;
+        }
+
+        /* Book Cards */
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .book-card {
+            background: #243249;
+            border: 1px solid #3a4860;
+            border-radius: 10px;
+            padding: 15px;
+            transition: 0.3s;
+        }
+
+        .book-card:hover {
+            border-color: #a99bc9;
+            transform: translateY(-3px);
+        }
+
+        .book-card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            border-radius: 7px;
+            margin-bottom: 13px;
+        }
+
+        .book-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+        }
+
+        .book-card p {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .book-actions a {
+            font-size: 12px;
+            color: #c5b5e5;
+        }
+
+        .book-actions a:hover {
+            color: #ffffff;
+        }
+
+        /* Book Status Form */
+
+        .status-form {
+            margin-top: 13px;
+        }
+
+        .status-form select {
+            width: 100%;
+            padding: 9px;
+            background: #151f31;
+            color: white;
+            border: 1px solid #46536a;
+            border-radius: 6px;
+            margin-bottom: 9px;
+        }
+
+        .status-form button {
+            width: 100%;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            text-transform: capitalize;
+            font-weight: bold;
+            background: #374151;
+            color: #f8fafc;
+        }
+
+        .status.active {
+            background: #153e31;
+            color: #86efac;
+        }
+
+        .status.inactive {
+            background: #49391c;
+            color: #fcd34d;
+        }
+
+        .status.blocked {
+            background: #4b252d;
+            color: #fca5a5;
+        }
+
+        /* Tables */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #26344b;
+            color: #c5b5e5;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 13px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 13px;
+            color: #cbd5e1;
+            font-size: 13px;
+            border-bottom: 1px solid #303d53;
+        }
+
+        tbody tr:hover {
+            background: #243249;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+
+            .dashboard-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 18px;
+            }
+
+            .logo {
+                padding: 5px 10px 20px;
+            }
+
+            .sidebar-menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-bottom {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px 15px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .top-actions {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">📚 Book<span>Nest</span></div>
+
+        <p class="menu-title">MY DASHBOARD</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="#dashboard" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#my-profile">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="#my-books">
+                <span>▤</span> My Books
+            </a>
+
+            <a href="{% url 'book_add' %}">
+                <span>＋</span> Add New Book
+            </a>
+
+            <a href="#buyers">
+                <span>♧</span> My Book Buyers
+            </a>
+
+            <a href="#purchases">
+                <span>🛍</span> My Purchases
+            </a>
+
+            <a href="#cart">
+                <span>🛒</span> My Cart
+            </a>
+
+            <a href="#reviews">
+                <span>☆</span> My Reviews
+            </a>
+
+            <a href="#reports">
+                <span>⚑</span> My Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <nav class="sidebar-menu">
+
+                <a href="{% url 'home' %}">
+                    <span>🌐</span> Browse Store
+                </a>
+
+                <a href="{% url 'logout' %}">
+                    <span>↪</span> Logout
+                </a>
+
+            </nav>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar" id="dashboard">
+
+            <div class="welcome">
+                <h1>Welcome Back, {{ user.user_name }} 👋</h1>
+                <p>Manage your books, purchases and personal account.</p>
+            </div>
+
+            <div class="top-actions">
+
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    Browse Books
+                </a>
+
+                <a href="{% url 'book_add' %}" class="btn">
+                    + Add New Book
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROFILE -->
+
+        <section class="profile-card" id="my-profile">
+
+            <div>
+
+                {% if profile.profile_image %}
+
+                    <img src="{{ profile.profile_image.url }}"
+                         alt="Profile Photo"
+                         class="profile-photo">
+
+                {% else %}
+
+                    <div class="profile-placeholder">
+                        {{ user.user_name|first|upper }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="profile-info">
+
+                <h2>{{ user.user_name }}</h2>
+
+                <p>✉ {{ user.email }}</p>
+
+                <p>☎ {{ profile.phone|default:"Phone number not added" }}</p>
+
+                <p>⌖ {{ profile.address|default:"Address not added" }}</p>
+
+                <p class="bio">
+                    {{ profile.bio|default:"Add a short bio about yourself." }}
+                </p>
+
+            </div>
+
+            <div>
+                <a href="{% url 'edit_profile' %}" class="btn">
+                    ✎ Edit Profile
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- OVERVIEW -->
+
+        <h2 class="stats-heading">My Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Uploaded Books</p>
+                    <div class="stat-icon">📚</div>
+                </div>
+
+                <h2>{{ my_books.count }}</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>My Purchases</p>
+                    <div class="stat-icon">🛍️</div>
+                </div>
+
+                <h2>{{ my_purchases.count }}</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Cart Items</p>
+                    <div class="stat-icon">🛒</div>
+                </div>
+
+                <h2>{{ my_cart.count }}</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>My Reviews</p>
+                    <div class="stat-icon">⭐</div>
+                </div>
+
+                <h2>{{ my_ratings.count }}</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- MY BOOKS -->
+
+        <section class="dashboard-section" id="my-books">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>📚 My Uploaded Books</h2>
+                    <p>Manage your uploaded books and their availability.</p>
+                </div>
+
+                <a href="{% url 'book_add' %}" class="btn">
+                    + Add Book
+                </a>
+
+            </div>
+
+            {% if my_books %}
+
+                <div class="book-grid">
+
+                    {% for book in my_books %}
+
+                        <div class="book-card">
+
+                            {% if book.book_image %}
+
+                                <img src="{{ book.book_image.url }}"
+                                     alt="{{ book.book_title }}">
+
+                            {% endif %}
+
+                            <h3>{{ book.book_title }}</h3>
+
+                            <p>Price: ₹{{ book.book_price }}</p>
+
+                            <p>
+                                Status:
+
+                                <span class="status {{ book.status }}">
+                                    {{ book.status }}
+                                </span>
+                            </p>
+
+                            <!-- OWNER STATUS UPDATE -->
+
+                            {% if book.status == 'blocked' %}
+
+                                <p style="color:#fca5a5; margin-top:15px;">
+                                    This book is blocked by the admin.
+                                </p>
+
+                                <p style="color:#94a3b8; font-size:12px; margin-top:8px;">
+                                    Only the admin can unblock this book.
+                                </p>
+
+                            {% else %}
+
+                                <form method="POST"
+                                      action="{% url 'book_status' book.book_id %}"
+                                      class="status-form">
+
+                                    {% csrf_token %}
+
+                                    <select name="status" required>
+
+                                        <option value="active"
+                                            {% if book.status == 'active' %}selected{% endif %}>
+                                            Active
+                                        </option>
+
+                                        <option value="inactive"
+                                            {% if book.status == 'inactive' %}selected{% endif %}>
+                                            Inactive
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit" class="btn">
+                                        Update Status
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                            <div class="book-actions">
+
+                                <a href="{% url 'book_detail' book.book_id %}">
+                                    View
+                                </a>
+
+                                <a href="{% url 'update_book' book.book_id %}">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'delete_book' book.book_id %}">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    You have not uploaded any books yet.
+                    <a href="{% url 'book_add' %}">Add your first book.</a>
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- BUYERS AND EARNINGS -->
+
+        <section class="dashboard-section" id="buyers">
+
+            <div class="section-heading">
+                <div>
+                    <h2>👥 My Book Buyers & Earnings</h2>
+                    <p>Track the sales and earnings from your books.</p>
+                </div>
+            </div>
+
+            <h3 style="color:#d0c2ed; margin-bottom:20px;">
+                Total Earnings: ₹{{ total_earnings|default:0 }}
+            </h3>
+
+            {% if buyer_details %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Book Name</th>
+                                <th>Copies Sold</th>
+                                <th>Buyers</th>
+                                <th>Total Earnings</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in buyer_details %}
+
+                                <tr>
+                                    <td>{{ item.book.book_title }}</td>
+                                    <td>{{ item.total_copies|default:0 }}</td>
+                                    <td>{{ item.total_buyers|default:0 }}</td>
+                                    <td>₹{{ item.book_earnings|default:0 }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    No buyers have purchased your books yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PURCHASES -->
+
+        <section class="dashboard-section" id="purchases">
+
+            <div class="section-heading">
+                <div>
+                    <h2>🛍️ My Purchased Books</h2>
+                    <p>View your purchase history.</p>
+                </div>
+            </div>
+
+            {% if my_purchases %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Quantity</th>
+                                <th>Total Price</th>
+                                <th>Purchase Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for purchase in my_purchases %}
+
+                                <tr>
+                                    <td>{{ purchase.book_details.book_title }}</td>
+                                    <td>{{ purchase.quantity }}</td>
+                                    <td>₹{{ purchase.total_price }}</td>
+                                    <td>{{ purchase.purchase_date }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    You have not purchased any books yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CART -->
+
+        <section class="dashboard-section" id="cart">
+
+            <div class="section-heading">
+                <div>
+                    <h2>🛒 My Cart</h2>
+                    <p>Manage books added to your shopping cart.</p>
+                </div>
+            </div>
+
+            {% if my_cart %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Quantity</th>
+                                <th>Total Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in my_cart %}
+
+                                <tr>
+
+                                    <td>{{ item.book_details.book_title }}</td>
+
+                                    <td>{{ item.quantity }}</td>
+
+                                    <td>₹{{ item.total_price }}</td>
+
+                                    <td>
+
+                                        <form method="POST"
+                                              action="{% url 'remove_from_cart' item.id %}">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit"
+                                                    class="btn btn-secondary">
+                                                Remove
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    Your cart is empty.
+                    <a href="{% url 'home' %}">Browse books</a>
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- REVIEWS -->
+
+        <section class="dashboard-section" id="reviews">
+
+            <div class="section-heading">
+                <div>
+                    <h2>⭐ My Reviews</h2>
+                    <p>View the reviews you have written.</p>
+                </div>
+            </div>
+
+            {% if my_ratings %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Rating</th>
+                                <th>Review</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for rating in my_ratings %}
+
+                                <tr>
+                                    <td>{{ rating.book_details.book_title }}</td>
+                                    <td>{{ rating.rating }} / 5</td>
+                                    <td>{{ rating.review }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    You have not written any reviews yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- REPORTS -->
+
+        <section class="dashboard-section" id="reports">
+
+            <div class="section-heading">
+                <div>
+                    <h2>🚩 My Reports</h2>
+                    <p>View the books you have reported.</p>
+                </div>
+            </div>
+
+            {% if my_reports %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for report in my_reports %}
+
+                                <tr>
+                                    <td>{{ report.book_details.book_title }}</td>
+                                    <td>{{ report.reason }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    You have not submitted any reports.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

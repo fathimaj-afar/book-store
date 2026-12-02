@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="purchase-container">
+
+    <h2>Confirm Your Purchase</h2>
+
+    <h3>{{ data.book_title }}</h3>
+
+    <p>Price: ₹{{ data.book_price }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Confirm Purchase</button>
+    </form>
+
+    <a href="{% url 'book_detail' data.book_id %}">Cancel</a>
+
+</div>
+
+{% endblock %}

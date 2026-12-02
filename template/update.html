@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Update Book</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Book Title</label>
+        <input type="text" name="book_title"
+               value="{{ book.book_title }}" required>
+
+        <label>Description</label>
+        <textarea name="book_description" required>{{ book.book_description }}</textarea>
+
+        <label>Price</label>
+        <input type="number" name="book_price"
+               value="{{ book.book_price }}" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            {% for c in category %}
+                <option value="{{ c.category_id }}"
+                    {% if c.category_id == book.category_details.category_id %}
+                        selected
+                    {% endif %}>
+                    {{ c.category_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Book Image</label>
+        <input type="file" name="book_image">
+
+        <label>Book PDF</label>
+        <input type="file" name="book_pdf">
+
+        <button type="submit">Update Book</button>
+    </form>
+</div>
+
+{% endblock %}

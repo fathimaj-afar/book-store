@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="sales-container">
+
+    <h1>My Book Buyers</h1>
+    <p>See who purchased your books.</p>
+
+    {% for item in buyer_details %}
+
+    <div class="sales-section">
+
+        <h2>{{ item.book.book_title }}</h2>
+
+        <h3>
+            Total Buyers: {{ item.total_buyers }}
+        </h3>
+
+        {% if item.purchases %}
+
+        <div class="sales-table-container">
+
+            <table class="sales-table">
+
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Email</th>
+                        <th>Quantity</th>
+                        <th>Purchase Date</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for purchase in item.purchases %}
+
+                    <tr>
+                        <td>
+                            {{ purchase.user_details.user_name }}
+                        </td>
+
+                        <td>
+                            {{ purchase.user_details.email }}
+                        </td>
+
+                        <td>
+                            {{ purchase.quantity }}
+                        </td>
+
+                        <td>
+                            {{ purchase.purchase_date }}
+                        </td>
+
+                        <td>
+                            ₹{{ purchase.total_price }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p>No users have purchased this book yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <p>You haven't uploaded any books yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
