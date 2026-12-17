@@ -587,40 +587,32 @@ def add_to_cart(req, id):
 
         book = get_object_or_404(Book, book_id=id)
 
+        # Check book availability
         if book.status != "active" or book.author == user:
             return redirect('home')
 
-        try:
-            quantity = int(req.POST.get('quantity', 1))
-        except (TypeError, ValueError):
-            quantity = 1
+        # Check whether the user already purchased this book
+        already_purchased = Purchase.objects.filter(
+            user_details=user,
+            book_details=book
+        ).exists()
 
-        if quantity < 1 or quantity > 20:
-            quantity = 1
+        if already_purchased:
+            return redirect('book_detail', id=id)
 
-        data = Cart.objects.filter(
+        # Check whether the book is already in the cart
+        already_in_cart = Cart.objects.filter(
             user=user,
             book_details=book
-        )
+        ).exists()
 
-        if data:
-
-            cart_obj = data[0]
-
-            cart_obj.quantity += quantity
-            cart_obj.total_price = (
-                cart_obj.quantity * book.book_price
-            )
-
-            cart_obj.save()
-
-        else:
+        if not already_in_cart:
 
             Cart.objects.create(
                 user=user,
                 book_details=book,
-                quantity=quantity,
-                total_price=quantity * book.book_price
+                quantity=1,
+                total_price=book.book_price
             )
 
         return redirect('view_cart')
@@ -916,6 +908,8 @@ def delete_book(req, id):
 
 # ---------------- PURCHASE BOOK ----------------
 
+# ---------------- PURCHASE BOOK ----------------
+
 def purchase_function(req, id):
 
     if 'user' in req.session:
@@ -930,37 +924,44 @@ def purchase_function(req, id):
         if book.author == user:
             return redirect('book_detail', id=id)
 
+        # Check whether the user already purchased this book
+        already_purchased = Purchase.objects.filter(
+            user_details=user,
+            book_details=book
+        ).exists()
+
+        if already_purchased:
+
+            # Remove any old cart entry for this book
+            Cart.objects.filter(
+                user=user,
+                book_details=book
+            ).delete()
+
+            return redirect('book_detail', id=id)
+
         # Only active books can be purchased
         if book.status != "active":
             return redirect('home')
 
         if req.method == "POST":
 
-            cart_data = Cart.objects.filter(
-                user=user,
-                book_details=book
-            )
-
-            if cart_data:
-
-                cart_obj = cart_data[0]
-                quantity = cart_obj.quantity
-
-            else:
-                quantity = 1
-
-            total = quantity * book.book_price
-
             purchase_obj = Purchase()
+
             purchase_obj.book_details = book
             purchase_obj.user_details = user
-            purchase_obj.quantity = quantity
-            purchase_obj.total_price = total
+
+            # One digital book per customer
+            purchase_obj.quantity = 1
+            purchase_obj.total_price = book.book_price
 
             purchase_obj.save()
 
-            if cart_data:
-                cart_obj.delete()
+            # Remove book from cart after purchase
+            Cart.objects.filter(
+                user=user,
+                book_details=book
+            ).delete()
 
             return redirect(
                 'purchase_success',

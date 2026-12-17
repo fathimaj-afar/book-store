@@ -55,131 +55,106 @@
             </div>
 
 
-            <!-- PDF OPTIONS -->
+          <!-- PDF OPTIONS -->
 
-            {% if is_author or has_purchased %}
+{% if data.book_pdf %}
 
-                {% if data.book_pdf %}
+    <div class="detail-pdf-section">
 
-                    <div class="detail-pdf-section">
+        <h3>Your Book Access</h3>
 
-                        <h3>Your Book Access</h3>
+        <div class="detail-pdf-buttons">
 
-                        <div class="detail-pdf-buttons">
+            <a href="{% url 'read_book' data.book_id %}"
+               class="detail-view-pdf">
+                View PDF
+            </a>
 
-                            <a href="{% url 'read_book' data.book_id %}"
-                               class="detail-view-pdf">
-                                View PDF
-                            </a>
+            <a href="{% url 'download_book' data.book_id %}"
+               class="detail-download-pdf">
+                Download PDF
+            </a>
 
-                            <a href="{% url 'download_book' data.book_id %}"
-                               class="detail-download-pdf">
-                                Download PDF
-                            </a>
+        </div>
 
-                        </div>
+    </div>
 
-                    </div>
+{% else %}
 
-                {% else %}
+    <p class="detail-purchase-message">
+        PDF is not available.
+    </p>
 
-                    <p class="detail-purchase-message">
-                        PDF is not available.
-                    </p>
+{% endif %}
 
-                {% endif %}
+           <!-- CUSTOMER PURCHASE OPTIONS -->
 
-            {% else %}
+{% if not is_author %}
 
-                <p class="detail-purchase-message">
-                    Purchase this book to view and download the PDF.
-                </p>
+    {% if request.session.user %}
 
-            {% endif %}
+        {% if not has_purchased %}
 
+            <form method="POST"
+                  action="{% url 'add_to_cart' data.book_id %}"
+                  class="detail-cart-form">
 
-            <!-- CUSTOMER PURCHASE OPTIONS -->
+                {% csrf_token %}
 
-            {% if not is_author %}
+                <button type="submit" class="detail-cart-btn">
+                    Add to Cart
+                </button>
 
-                {% if request.session.user %}
+            </form>
 
-                    <form method="POST"
-                          action="{% url 'add_to_cart' data.book_id %}"
-                          class="detail-cart-form">
+            <a href="{% url 'purchase' data.book_id %}"
+               class="detail-buy-btn">
+                Buy Now
+            </a>
 
-                        {% csrf_token %}
+        {% else %}
 
-                        <label for="book-quantity">Quantity</label>
+            <p class="detail-purchase-message">
+                You have already purchased this book.
+            </p>
 
-                        <div class="detail-quantity-control">
+        {% endif %}
 
-                            <button type="button"
-                                    onclick="changeBookQuantity(-1)">
-                                −
-                            </button>
+    {% else %}
 
-                            <input type="number"
-                                   id="book-quantity"
-                                   name="quantity"
-                                   value="1"
-                                   min="1"
-                                   max="20"
-                                   required>
+        <p class="detail-login-message">
+            Please login to purchase this book.
+        </p>
 
-                            <button type="button"
-                                    onclick="changeBookQuantity(1)">
-                                +
-                            </button>
+        <a href="{% url 'login' %}" class="detail-login-btn">
+            Login to Continue
+        </a>
 
-                        </div>
+    {% endif %}
 
-                        <button type="submit" class="detail-cart-btn">
-                            Add to Cart
-                        </button>
+{% endif %}
 
-                    </form>
+                        
 
-                    <a href="{% url 'purchase' data.book_id %}"
-                       class="detail-buy-btn">
-                        Buy Now
-                    </a>
+<!-- AUTHOR OPTIONS -->
 
-                {% else %}
+{% if is_author %}
 
-                    <p class="detail-login-message">
-                        Please login to purchase this book.
-                    </p>
+    <div class="detail-author-buttons">
 
-                    <a href="{% url 'login' %}"
-                       class="detail-login-btn">
-                        Login to Continue
-                    </a>
+        <a href="{% url 'update_book' data.book_id %}"
+           class="detail-update-btn">
+            Update Book
+        </a>
 
-                {% endif %}
+        <a href="{% url 'delete_book' data.book_id %}"
+           class="detail-delete-btn">
+            Delete Book
+        </a>
 
-            {% endif %}
+    </div>
 
-
-            <!-- AUTHOR OPTIONS -->
-
-            {% if is_author %}
-
-                <div class="detail-author-buttons">
-
-                    <a href="{% url 'update_book' data.book_id %}"
-                       class="detail-update-btn">
-                        Update Book
-                    </a>
-
-                    <a href="{% url 'delete_book' data.book_id %}"
-                       class="detail-delete-btn">
-                        Delete Book
-                    </a>
-
-                </div>
-
-            {% endif %}
+{% endif %}
 
 
             <!-- RATING AND REPORT OPTIONS -->
@@ -339,25 +314,8 @@
 </div>
 
 
-<!-- QUANTITY CONTROL -->
 
-<script>
 
-    function changeBookQuantity(amount) {
-
-        let quantityInput = document.getElementById('book-quantity');
-
-        let currentQuantity = parseInt(quantityInput.value) || 1;
-
-        let newQuantity = currentQuantity + amount;
-
-        if (newQuantity >= 1 && newQuantity <= 20) {
-            quantityInput.value = newQuantity;
-        }
-
-    }
-
-</script>
 
 {% endblock %}
 

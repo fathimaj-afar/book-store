@@ -2463,3 +2463,134 @@ footer p {
     padding: 8px;
     border-radius: 6px;
 }
+
+/* PURCHASE BUTTON CONTAINER */
+
+.detail-cart-form {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 15px 12px 15px 0;
+}
+
+/* ADD TO CART BUTTON */
+
+.detail-cart-btn {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    background: #8b9cf4 !important;
+    color: #111827 !important;
+
+    padding: 14px 30px;
+    border: 2px solid #8b9cf4;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.detail-cart-btn:hover {
+    background: #c7d2fe !important;
+    color: #111827 !important;
+    border-color: #c7d2fe !important;
+    opacity: 1 !important;
+}
+
+/* BUY NOW BUTTON */
+
+.detail-buy-btn {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    background: #8b9cf4 !important;
+    color: #111827 !important;
+
+    padding: 14px 34px;
+    border: 2px solid #8b9cf4;
+    border-radius: 9px;
+
+    text-decoration: none !important;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.detail-buy-btn:hover {
+    background: #c7d2fe !important;
+    color: #111827 !important;
+    border-color: #c7d2fe !important;
+    opacity: 1 !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .detail-cart-form {
+        display: block !important;
+        margin-right: 0;
+    }
+
+    .detail-cart-btn,
+    .detail-buy-btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+.detail-pdf-section,
+.detail-author-buttons {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.detail-view-pdf,
+.detail-download-pdf,
+.detail-update-btn,
+.detail-delete-btn {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none !important;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.detail-view-pdf,
+.detail-update-btn {
+    background: #8b9cf4 !important;
+    color: #111827 !important;
+}
+
+.detail-download-pdf {
+    background: #374151 !important;
+    color: #ffffff !important;
+    border: 1px solid #64748b;
+}
+
+.detail-delete-btn {
+    background: #dc6262 !important;
+    color: white !important;
+}
+
+.detail-view-pdf:hover,
+.detail-update-btn:hover {
+    background: #c7d2fe !important;
+}
+
+.detail-download-pdf:hover {
+    background: #475569 !important;
+}
+
+.detail-delete-btn:hover {
+    background: #ef4444 !important;
+}
