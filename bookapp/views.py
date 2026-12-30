@@ -413,22 +413,44 @@ def userprofile(req):
             user=user
         )
 
-        my_books = Book.objects.filter(author=user)
+        # My uploaded books
+        my_books = Book.objects.filter(
+            author=user
+        )
 
-        my_purchases = Purchase.objects.filter(
+        # My purchased books - remove duplicate books
+        purchases = Purchase.objects.filter(
             user_details=user
-        ).order_by('-purchase_date')[:5]
+        ).select_related(
+            'book_details'
+        ).order_by('-purchase_date')
 
-        my_cart = Cart.objects.filter(user=user)
+        my_purchases = []
+        seen_books = set()
 
+        for purchase in purchases:
+
+            if purchase.book_details_id not in seen_books:
+
+                my_purchases.append(purchase)
+                seen_books.add(purchase.book_details_id)
+
+        # My cart
+        my_cart = Cart.objects.filter(
+            user=user
+        )
+
+        # My ratings
         my_ratings = Ratings.objects.filter(
             user_details=user
         )
 
+        # My reports
         my_reports = Reporting.objects.filter(
             user_details=user
         )
 
+        # Buyer details and earnings
         buyer_details = []
         total_earnings = 0
 
@@ -1005,3 +1027,5 @@ def logout(req):
     req.session.flush()
 
     return redirect('home')
+
+

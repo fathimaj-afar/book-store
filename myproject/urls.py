@@ -51,6 +51,8 @@ urlpatterns = [
     path('remove_book/<int:id>/', views.remove_book, name='remove_book'),       
     path('booknest-admin/',views.admin_dashboard,name='admin_dashboard'),
     path('edit_profile/', views.edit_profile, name='edit_profile'),
+    path('read_book/<int:id>/', views.read_book, name='read_book'),
+    path('download_book/<int:id>/', views.download_book, name='download_book'),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,4 +1,4 @@
-
+```django
 {% extends 'base.html' %}
 {% load static %}
 
@@ -24,7 +24,6 @@
             {% endif %}
 
         </div>
-
 
         <!-- BOOK INFORMATION -->
 
@@ -54,108 +53,116 @@
 
             </div>
 
+            <!-- PDF OPTIONS -->
 
-          <!-- PDF OPTIONS -->
+            {% if data.book_pdf %}
 
-{% if data.book_pdf %}
+                {% if has_purchased and not is_author %}
 
-    <div class="detail-pdf-section">
+                    <div class="detail-pdf-section">
 
-        <h3>Your Book Access</h3>
+                        <h3>Your Book Access</h3>
 
-        <div class="detail-pdf-buttons">
+                        <div class="detail-pdf-buttons">
 
-            <a href="{% url 'read_book' data.book_id %}"
-               class="detail-view-pdf">
-                View PDF
-            </a>
+                            <a href="{% url 'read_book' data.book_id %}"
+                               class="detail-view-pdf">
+                                View PDF
+                            </a>
 
-            <a href="{% url 'download_book' data.book_id %}"
-               class="detail-download-pdf">
-                Download PDF
-            </a>
+                            <a href="{% url 'download_book' data.book_id %}"
+                               class="detail-download-pdf">
+                                Download PDF
+                            </a>
 
-        </div>
+                        </div>
 
-    </div>
+                    </div>
 
-{% else %}
+                {% elif not is_author and not has_purchased %}
 
-    <p class="detail-purchase-message">
-        PDF is not available.
-    </p>
+                    <p class="detail-purchase-message">
+                        Purchase this book to access the PDF.
+                    </p>
 
-{% endif %}
+                {% endif %}
 
-           <!-- CUSTOMER PURCHASE OPTIONS -->
+            {% else %}
 
-{% if not is_author %}
+                <p class="detail-purchase-message">
+                    PDF is not available.
+                </p>
 
-    {% if request.session.user %}
+            {% endif %}
 
-        {% if not has_purchased %}
+            <!-- CUSTOMER PURCHASE OPTIONS -->
 
-            <form method="POST"
-                  action="{% url 'add_to_cart' data.book_id %}"
-                  class="detail-cart-form">
+            {% if not is_author %}
 
-                {% csrf_token %}
+                {% if request.session.user %}
 
-                <button type="submit" class="detail-cart-btn">
-                    Add to Cart
-                </button>
+                    {% if not has_purchased %}
 
-            </form>
+                        <form method="POST"
+                              action="{% url 'add_to_cart' data.book_id %}"
+                              class="detail-cart-form">
 
-            <a href="{% url 'purchase' data.book_id %}"
-               class="detail-buy-btn">
-                Buy Now
-            </a>
+                            {% csrf_token %}
 
-        {% else %}
+                            <button type="submit"
+                                    class="detail-cart-btn">
+                                Add to Cart
+                            </button>
 
-            <p class="detail-purchase-message">
-                You have already purchased this book.
-            </p>
+                        </form>
 
-        {% endif %}
+                        <a href="{% url 'purchase' data.book_id %}"
+                           class="detail-buy-btn">
+                            Buy Now
+                        </a>
 
-    {% else %}
+                    {% else %}
 
-        <p class="detail-login-message">
-            Please login to purchase this book.
-        </p>
+                        <p class="detail-purchase-message">
+                            You have already purchased this book.
+                        </p>
 
-        <a href="{% url 'login' %}" class="detail-login-btn">
-            Login to Continue
-        </a>
+                    {% endif %}
 
-    {% endif %}
+                {% else %}
 
-{% endif %}
+                    <p class="detail-login-message">
+                        Please login to purchase this book.
+                    </p>
 
-                        
+                    <a href="{% url 'login' %}"
+                       class="detail-login-btn">
+                        Login to Continue
+                    </a>
 
-<!-- AUTHOR OPTIONS -->
+                {% endif %}
 
-{% if is_author %}
+            {% endif %}
 
-    <div class="detail-author-buttons">
+            <!-- AUTHOR OPTIONS -->
 
-        <a href="{% url 'update_book' data.book_id %}"
-           class="detail-update-btn">
-            Update Book
-        </a>
+            {% if is_author %}
 
-        <a href="{% url 'delete_book' data.book_id %}"
-           class="detail-delete-btn">
-            Delete Book
-        </a>
+                <div class="detail-author-buttons">
 
-    </div>
+                    <a href="{% url 'update_book' data.book_id %}"
+                       class="detail-update-btn">
+                        Update Book
+                    </a>
 
-{% endif %}
+                    <a href="{% url 'delete_book' data.book_id %}"
+                       class="detail-delete-btn">
+                        Delete Book
+                    </a>
 
+                </div>
+
+            {% endif %}
 
             <!-- RATING AND REPORT OPTIONS -->
 
@@ -179,7 +186,6 @@
 
     </div>
 
-
     <!-- PRODUCT INFORMATION -->
 
     <div class="book-detail-lower">
@@ -200,10 +206,10 @@
 
         </div>
 
-
         <!-- ABOUT THE BOOK -->
 
-        <section id="about-book" class="detail-lower-section">
+        <section id="about-book"
+                 class="detail-lower-section">
 
             <h2>About the Book</h2>
 
@@ -211,10 +217,10 @@
 
         </section>
 
-
         <!-- PRODUCT DETAILS -->
 
-        <section id="product-details" class="detail-lower-section">
+        <section id="product-details"
+                 class="detail-lower-section">
 
             <h2>Product Details</h2>
 
@@ -260,7 +266,6 @@
 
         </section>
 
-
         <!-- CUSTOMER REVIEWS -->
 
         <section id="customer-reviews"
@@ -300,12 +305,12 @@
 
     </div>
 
-
     <!-- BACK BUTTON -->
 
     <div class="detail-back-area">
 
-        <a href="{% url 'home' %}" class="detail-back-btn">
+        <a href="{% url 'home' %}"
+           class="detail-back-btn">
             ← Back to Home
         </a>
 
@@ -313,12 +318,5 @@
 
 </div>
 
-
-
-
-
 {% endblock %}
-
-
-
-
+```
